@@ -1,13 +1,5 @@
-# TransFG: A Transformer Architecture for Fine-grained Recognition
+# CoAT:Co-Attention Based Transformer for Fine-Grained Visual Classification
 
-[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/transfg-a-transformer-architecture-for-fine/fine-grained-image-classification-on-cub-200)](https://paperswithcode.com/sota/fine-grained-image-classification-on-cub-200?p=transfg-a-transformer-architecture-for-fine) [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/transfg-a-transformer-architecture-for-fine/fine-grained-image-classification-on-nabirds)](https://paperswithcode.com/sota/fine-grained-image-classification-on-nabirds?p=transfg-a-transformer-architecture-for-fine) [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/transfg-a-transformer-architecture-for-fine/fine-grained-image-classification-on-stanford-1)](https://paperswithcode.com/sota/fine-grained-image-classification-on-stanford-1?p=transfg-a-transformer-architecture-for-fine) [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/transfg-a-transformer-architecture-for-fine/image-classification-on-inaturalist)](https://paperswithcode.com/sota/image-classification-on-inaturalist?p=transfg-a-transformer-architecture-for-fine)
-
-Official PyTorch code for the paper:  [*TransFG: A Transformer Architecture for Fine-grained Recognition (AAAI2022)*](https://arxiv.org/abs/2103.07976)  
-
-
-## Framework
-
-![](./TransFG.png)
 
 ## Dependencies:
 + Python 3.7.3
@@ -45,38 +37,11 @@ pip3 install -r requirements.txt
 
 ### 4. Train
 
-To train TransFG on CUB-200-2011 dataset with 4 gpus in FP-16 mode for 10000 steps run:
+To train CoAT on CUB-200-2011 dataset with 4 gpus in FP-16 mode for 10000 steps run:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train_tip.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --data_root /mnt/sda/data/changdongliang/CUB_200_2011_test --pretrained_dir ViT-B_16.npz --fp16 --name sample_run  > test_original.log &
+CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train_coattention.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --data_root  --pretrained_dir ViT-B_16.npz --fp16 --name sample_run  > test.log &
 
-CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train_tip_edit.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --data_root /mnt/sda/data/changdongliang/CUB_200_2011_test --pretrained_dir ViT-B_16.npz --fp16 --name sample_run  > test_edit.log &
-
-
-CUDA_VISIBLE_DEVICES=3 nohup python3 train2gpu.py --dataset CUB_200_2011 --num_steps 10000 --name sample_run --pretrained_dir ViT-B_16.npz --data_root /mnt/sdb/data/CUB_200_2011_split/CUB_200_2011 --train_batch_size 16 > lr=0.001.log &
-
-CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --data_root /mnt/sda/data/changdongliang/CUB_200_2011_test --pretrained_dir ViT-B_16.npz --fp16 --name sample_run  > test_addtip.log &
-
-
-
-# 正规训练跑起来的＋tip
- CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train_tip.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --data_root /mnt/sda/data/changdongliang/CUB_200_2011_test --pretrained_dir ViT-B_16.npz --fp16 --name sample_run  > test_edit.log &
-```
-
-## Citation
-
-If you find our work helpful in your research, please cite it as:
-
-```
-@article{he2021transfg,
-  title={TransFG: A Transformer Architecture for Fine-grained Recognition},
-  author={He, Ju and Chen, Jie-Neng and Liu, Shuai and Kortylewski, Adam and Yang, Cheng and Bai, Yutong and Wang, Changhu and Yuille, Alan},
-  journal={arXiv preprint arXiv:2103.07976},
-  year={2021}
-}
-```
-/mnt/sda/data/changdongliang/CUB-200-2011
-CUDA_VISIBLE_DEVICES=0,1,2,3 nohup python3 -m torch.distributed.launch --nproc_per_node=4 train_coattention_classify2.py --dataset CUB_200_2011 --split overlap --num_steps 10000 --fp16 --name sample_run > test_1024_4gpu.log &
 ## Acknowledgement
 
 Many thanks to [ViT-pytorch](https://github.com/jeonsworld/ViT-pytorch) for the PyTorch reimplementation of [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929)
